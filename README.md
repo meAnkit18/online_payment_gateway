@@ -1,7 +1,20 @@
 # Online Payment Gateway Simulation
 KIET • CS311P • Project 39, Digital Payment Gateway Simulation
 
-A local teaching sandbox for Ankit Kumar, Aryan, Atharva Gupta and Atharva Katiyar. Use fictional data only. No bank connections or settlement.
+A local teaching sandbox for simulated payments. Use fictional data only. No bank connections or settlement.
+
+## Team roles and module ownership
+
+This proposed division of work gives each member one feature to maintain, test and demonstrate during the viva.
+
+| Team member | Role | Module | Responsibilities |
+| --- | --- | --- | --- |
+| Ankit Kumar | Payment workflow developer | [Payments](modules/payments) | Validate orders, manage authorization, capture and cancellation, and verify that retries return the original payment ID. |
+| Aryan | Refund workflow developer | [Refunds](modules/refunds) | Calculate the refundable balance, handle partial and full refunds, and test that excess refunds leave the balance and history unchanged. |
+| Atharva Gupta | Simulation and testing engineer | [Simulation](modules/simulation) | Define test outcomes for approval, decline and timeout. Verify the fraud threshold and rejection of unknown scenarios. |
+| Atharva Katiyar | Merchant access developer | [Workspaces](modules/workspaces) | Issue and rotate test keys, authenticate merchants, and verify that each workspace has separate records and request limits. |
+
+All four members maintain the [shared validation and history helpers](modules/shared). Each owner updates their [module tests](modules/README.md) and runs `npm run test:integration` before merging changes that affect another feature.
 
 ## Run
 Install Node 24.2+ (tested on 26.13), clone the repository and run `npm start` at the root. Open http://127.0.0.1:4173 and keep that terminal running. No npm packages are needed. Use Ctrl+C to stop. Local data persists in lab.sqlite. The browser saves a test key per origin. Save it via My workspace before switching accounts. Rotation invalidates the old key. Keep this single-machine exercise on loopback.
