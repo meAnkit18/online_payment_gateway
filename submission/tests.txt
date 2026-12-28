@@ -1,0 +1,32 @@
+
+> test
+> node --test test/*.test.js
+
+✔ reject 0 (8.8704ms)
+✔ reject -1 (0.4611ms)
+✔ reject abc (0.3106ms)
+✔ reject 0.5 (0.3786ms)
+✔ reject 100000001 (1.5742ms)
+✔ Decline (9.1478ms)
+✔ Expired card (0.6256ms)
+✔ Insufficient funds (0.4408ms)
+✔ Invalid credentials (0.3895ms)
+✔ Timeout (1.0732ms)
+✔ Fraud block (0.4838ms)
+✔ refund predicates (0.8576ms)
+✔ manual cancel is final (0.5939ms)
+✔ amount rule (0.3396ms)
+✔ authentication and validation (39.8847ms)
+✔ merchant isolation and retries (38.6975ms)
+✔ Card lifecycle (43.4472ms)
+✔ UPI lifecycle (26.7215ms)
+✔ Net banking lifecycle (31.829ms)
+✔ rotation and quota (781.1756ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1906.236
