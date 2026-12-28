@@ -1,6 +1,6 @@
 import http from "node:http";
 import { readFileSync } from "node:fs";
-import { requireValid } from "../domain/payment.js";
+import { requireValid } from "../../modules/shared/validation.js";
 const files = new Map();
 for (const name of [
   "index.html",

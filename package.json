@@ -3,8 +3,8 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/unit/*.test.js test/integration/*.test.js",
-    "test:unit": "node --test test/unit/*.test.js",
+    "test": "node --test modules/*/*.test.js test/integration/*.test.js",
+    "test:unit": "node --test modules/*/*.test.js",
     "test:integration": "node --test test/integration/*.test.js",
     "bench": "node test/performance/load.js"
   }

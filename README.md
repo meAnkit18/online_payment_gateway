@@ -12,15 +12,16 @@ Run `npm test` for isolated unit and integration tests and `npm run bench` for t
 
 ```text
 online_payment_gateway/
-├── src/                       Backend
+├── modules/                   Business features and unit tests
+│   ├── workspaces/            Merchant identity, keys and quotas
+│   ├── payments/              Checkout, capture, cancellation and retries
+│   ├── simulation/            Test outcomes and fraud threshold
+│   ├── refunds/               Partial and full refunds
+│   └── shared/                Validation and event history
+├── src/                       Server and adapters
 │   ├── server.js              Connect modules and start the server
 │   ├── http/
 │   │   └── routes.js          HTTP routes, static files and responses
-│   ├── application/
-│   │   ├── payments.js        Payment use cases and retry handling
-│   │   └── workspaces.js      Merchant keys and request limits
-│   ├── domain/
-│   │   └── payment.js         State transitions and refund rules
 │   └── infrastructure/
 │       └── sqlite.js          Persistence and transactions
 ├── web/                       Browser
@@ -32,7 +33,6 @@ online_payment_gateway/
 │   ├── transactions.js        History, filters and receipts
 │   └── ui.js                  Shared dialog and formatting helpers
 ├── test/
-│   ├── unit/                  Business rules
 │   ├── integration/           HTTP and storage
 │   ├── performance/           Load and stress
 │   ├── fixtures/              Synthetic order data
@@ -47,7 +47,7 @@ online_payment_gateway/
 └── package.json               Start and verification commands
 ```
 
-See the [architecture walkthrough](docs/architecture.md) for dependencies and a refund example.
+Browse the [feature modules](modules) or see the [architecture walkthrough](docs/architecture.md) for dependencies and a refund example.
 
 ![Payment lab](submission/dashboard.png)
 

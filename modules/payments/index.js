@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { create, update, requireValid } from "../domain/payment.js";
+import { requireValid } from "../shared/validation.js";
+import { create, update } from "./lifecycle.js";
 export function payments(repo) {
   function find(owner, id) {
     const payment = repo.find(owner, id);

@@ -23,7 +23,7 @@ Eight nodes and eleven edges give V(G) = 11 − 8 + 2 = 5. Each short-circuit re
 Estimated unadjusted function points assume average complexity. Six inputs (workspace creation, rotation, payment, capture, cancellation and refund) × 4, one derived dashboard summary × 5, two inquiries (list and detail) × 4 and two internal logical files (merchant and payment including events) × 10 give 57 UFP. External files contribute zero. The retry cache is technical storage. This estimate lacks formal data-element counts and is unsuitable for costing.
 
 
-These are baseline measurements. For the current tree use git ls-files src web and measure the files separately. The decision logic now lives in src/domain/payment.js.
+These are baseline measurements. For the current tree use git ls-files modules src web and measure the files separately. The decision logic now lives in modules/refunds/index.js.
 
 
 [Practical index](../practicals.md)

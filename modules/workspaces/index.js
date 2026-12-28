@@ -1,5 +1,5 @@
 import { randomBytes, createHash } from "node:crypto";
-import { requireValid } from "../domain/payment.js";
+import { requireValid } from "../shared/validation.js";
 const hash = (s) => createHash("sha256").update(s).digest("hex");
 export function workspaces(repo) {
   const limits = new Map();

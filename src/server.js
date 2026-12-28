@@ -1,6 +1,6 @@
 import { openRepository } from "./infrastructure/sqlite.js";
-import { payments } from "./application/payments.js";
-import { workspaces } from "./application/workspaces.js";
+import { payments } from "../modules/payments/index.js";
+import { workspaces } from "../modules/workspaces/index.js";
 import { routes } from "./http/routes.js";
 export function gateway(file = ":memory:") {
   const repo = openRepository(file);
