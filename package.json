@@ -1,1 +1,11 @@
-{"private":true,"type":"module","scripts":{"start":"node code/server.js","test":"node --test test/*.test.js","bench":"node test/load.js"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/unit/*.test.js test/integration/*.test.js",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:integration": "node --test test/integration/*.test.js",
+    "bench": "node test/performance/load.js"
+  }
+}

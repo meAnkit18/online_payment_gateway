@@ -1,6 +1,6 @@
 # Test Cases — Online Payment Gateway Simulation
 
-Derived from `../docs/Requirements-Report.md` (Test Catalogue TEST-001..020, REQ-F-001..080) and `../docs/SRS.md`.
+Derived from `../docs/requirements/Requirements-Report.md` (Test Catalogue TEST-001..020, REQ-F-001..080) and `../docs/requirements/SRS.md`.
 All tests run against the simulation engine only — no real bank/card-network calls, no real money.
 
 Legend: **Pre** = preconditions, **Steps** = actions, **Expected** = expected result, **Req** = traced requirement ID(s).
@@ -138,4 +138,4 @@ Legend: **Pre** = preconditions, **Steps** = actions, **Expected** = expected re
 | Rate Limit/Errors | TC-059–TC-062 | F-066..072 |
 | Dashboard | TC-063–TC-068 | F-073..080 |
 
-Cross-reference: this expands the Test Catalogue (TEST-001..020) in `../docs/Requirements-Report.md` §8 into individually traceable, executable test cases
+Cross-reference: this expands the Test Catalogue (TEST-001..020) in `../docs/requirements/Requirements-Report.md` §8 into individually traceable, executable test cases

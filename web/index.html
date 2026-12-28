@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>OPGS • Payment lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <header>
+    <strong><i>↗</i>OPGS</strong><b>TEST MODE</b
+    ><button id="account">My workspace</button>
+  </header>
+  <main>
+    <h1>Payment lab</h1>
+    <p>Simulate checkout and track each transaction. No real money moves.</p>
+    <section>
+      <form id="checkout">
+        <h2>New payment</h2>
+        <label
+          >Order reference<input
+            id="ref"
+            required
+            maxlength="32"
+            pattern="[A-Za-z0-9_\-]+"
+        /></label>
+        <label
+          >Amount
+          <div class="row">
+            <input
+              id="amt"
+              type="number"
+              required
+              min=".01"
+              max="1000000"
+              step=".01"
+              value="1250.00"
+            /><select aria-label="Currency" id="currency">
+              <option>INR</option>
+              <option>USD</option>
+            </select>
+          </div></label
+        >
+        <label
+          >Payment method<select id="method">
+            <option>Card</option>
+            <option>UPI</option>
+            <option>Net banking</option>
+          </select></label
+        >
+        <label
+          >Test scenario<select id="scenario">
+            <option>Success</option>
+            <option>Decline</option>
+            <option>Insufficient funds</option>
+            <option>Expired card</option>
+            <option>Timeout</option>
+            <option>Fraud block</option>
+            <option>Invalid credentials</option>
+          </select></label
+        >
+        <label><input type="checkbox" id="manual" /> Capture manually</label>
+        <button class="primary">Simulate payment →</button>
+        <p id="error" role="alert"></p>
+        <small
+          >Use fictional order references only. Amounts above 50,000 trigger a
+          fraud block.</small
+        >
+      </form>
+      <aside>
+        <div class="stats" id="stats"></div>
+        <div class="row">
+          <h2>Transactions</h2>
+          <button id="refresh">Refresh</button>
+        </div>
+        <div class="row" id="filters">
+          <input
+            id="search"
+            placeholder="Search order or payment ID"
+            aria-label="Search"
+          /><select id="state" aria-label="Status">
+            <option value="">All statuses</option>
+            <option>authorized</option>
+            <option>captured</option>
+            <option>failed</option>
+            <option>cancelled</option>
+            <option>expired</option>
+            <option>refunded</option></select
+          ><select id="channel" aria-label="Method">
+            <option value="">All methods</option>
+            <option>Card</option>
+            <option>UPI</option>
+            <option>Net banking</option>
+          </select>
+        </div>
+        <div id="list"></div>
+        <p id="empty">Simulate your first payment to see its history here.</p>
+      </aside>
+    </section>
+  </main>
+  <dialog id="detail">
+    <div class="row">
+      <strong id="title"></strong
+      ><button onclick="detail.close()">Close</button>
+    </div>
+    <div id="body"></div>
+    <p role="alert" id="warning"></p>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</html>
