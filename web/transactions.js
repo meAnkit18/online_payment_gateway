@@ -21,8 +21,9 @@ export function draw() {
         .includes($("search").value.toLowerCase()),
   );
   $("empty").hidden = items.length > 0;
-  if (!items.length && rows.length)
-    $("empty").textContent = "No matching transactions.";
+  $("empty").textContent = rows.length
+    ? "No matching transactions."
+    : "Simulate your first payment to see its history here.";
   $("list").replaceChildren();
   for (const p of items) {
     const a = document.createElement("article");

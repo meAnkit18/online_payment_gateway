@@ -1,3 +1,4 @@
+import { demoPayments } from "../../modules/demo/index.js";
 import http from "node:http";
 import { readFileSync } from "node:fs";
 import { requireValid } from "../../modules/shared/validation.js";
@@ -54,6 +55,8 @@ export function routes(accounts, service) {
         }
       }
 
+      if (post && req.url === "/v1/demo")
+        return send(201, accounts.issue(undefined, demoPayments()));
       if (post && req.url === "/v1/merchants")
         return send(201, accounts.issue());
       const owner = accounts.authenticate(req.headers.authorization);

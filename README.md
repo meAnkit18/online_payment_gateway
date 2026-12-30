@@ -21,11 +21,20 @@ Install Node 24.2+ (tested on 26.13), clone the repository and run `npm start` a
 
 Run `npm test` for isolated unit and integration tests and `npm run bench` for the in-memory load experiment. See [API](docs/api/README.md).
 
+## Demo workspace
+
+New browsers start with 15 fictional orders. If you already have a workspace, select **Open demo**. Use **Back to my workspace** to return. Demo changes persist in SQLite across restarts. The browser remembers the workspace keys, so refreshing keeps the same orders.
+
+- Open **COURSE-2413** to capture or cancel an authorization.
+- Open **LAB-2414** to refund the remaining INR 1,000 of an INR 1,250 payment.
+- Compare the two refunds on **SHOES-2412** with the timeout on **CAFE-2410**.
+
 ## Modular structure
 
 ```text
 online_payment_gateway/
 ├── modules/                   Business features and unit tests
+│   ├── demo/                  Fictional orders and event histories
 │   ├── workspaces/            Merchant identity, keys and quotas
 │   ├── payments/              Checkout, capture, cancellation and retries
 │   ├── simulation/            Test outcomes and fraud threshold

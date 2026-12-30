@@ -8,8 +8,22 @@ export function openRepository(file) {
 
   return {
     close: () => db.close(),
-    createMerchant: (hash) =>
-      sql("INSERT INTO merchants(hash) VALUES(?)").run(hash),
+    createMerchant(hash, initialPayments = []) {
+      db.exec("BEGIN");
+      try {
+        const { lastInsertRowid } = sql(
+          "INSERT INTO merchants(hash) VALUES(?)",
+        ).run(hash);
+        const insert = sql("INSERT INTO payments VALUES(?,?,?)");
+        for (const payment of initialPayments) {
+          insert.run(payment.id, lastInsertRowid, JSON.stringify(payment));
+        }
+        db.exec("COMMIT");
+      } catch (error) {
+        db.exec("ROLLBACK");
+        throw error;
+      }
+    },
     findMerchant: (hash) =>
       sql("SELECT id FROM merchants WHERE hash=?").get(hash),
     rotate: (owner, hash) =>

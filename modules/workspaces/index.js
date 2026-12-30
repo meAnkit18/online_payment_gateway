@@ -4,10 +4,10 @@ const hash = (s) => createHash("sha256").update(s).digest("hex");
 export function workspaces(repo) {
   const limits = new Map();
   return {
-    issue(owner) {
+    issue(owner, initialPayments = []) {
       const key = "test_sk_" + randomBytes(24).toString("hex");
       if (owner) repo.rotate(owner, hash(key));
-      else repo.createMerchant(hash(key));
+      else repo.createMerchant(hash(key), initialPayments);
       return { key };
     },
     authenticate(header = "") {
